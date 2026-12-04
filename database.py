@@ -1,17 +1,23 @@
-from sqlalchemy import create_engine
-from sqlalchemy.orm import sessionmaker
+from sqlalchemy import create_engine,String
+from sqlalchemy.orm import sessionmaker,Mapped,mapped_column
 from sqlalchemy.ext.declarative import declarative_base
-from pydantic_settings import  BaseSettings,SettingsConfigDict
 
-from pydantic import Secret
-class Settings(BaseException):
-    database_name:str
-    database_username:str
-    database_password:Secret
-    database_server:str
-    database_connector:str
+Base = declarative_base()
+DATABASE_URL = "sqlite:///database.db"
+engine = create_engine(url=DATABASE_URL)
+sessionLocal = sessionmaker(bind=engine, autoflush=False)
 
-    @property
-    def database_url(self)->str:
-        return f"{self.database_connector}://{self.database_username}:{self.database_password}@{self.database_server}/{self.database_name}"
+
+def get_db():
+    db = sessionLocal()
+    try:
+        yield db
+    finally:
+        db.close()
+
+
+class Todo(Base):
+    __tablename__="todos"
+    id:Mapped[int]=mapped_column(primary_key=True)
+    content:Mapped[str]=mapped_column(String(30),nullable=False)
 
