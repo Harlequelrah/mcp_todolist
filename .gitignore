@@ -9,3 +9,9 @@ wheels/
 # Virtual environments
 .venv
 .env
+
+
+#db
+
+*.db
+database.db

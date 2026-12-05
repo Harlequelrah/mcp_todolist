@@ -2,8 +2,11 @@ def main():
     print("Hello from mcp-todolist!")
 
 
-from database import Base, engine
+from mcp_server import mcp
+# import asyncio
 
+# @dataclass
 if __name__ == "__main__":
-    Base.metadata.create_all(bind=engine)
     main()
+    # asyncio.run(create_database())
+    mcp.run(transport="stdio")
