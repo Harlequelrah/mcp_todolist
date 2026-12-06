@@ -13,6 +13,7 @@ Un serveur MCP pour une application de todo list pour s'entrainer
 # Utilisation
 
 ### dev
+
 ```
-   uv run mcp dev main.py
+   uv run mcp dev mcp_server.py
 ```

@@ -74,3 +74,7 @@ async def read_all_todo() -> list[TodoModel]:
         result = await db.scalars(stmt)
         todos = [TodoModel.model_validate(todo) for todo in result]
         return todos
+
+
+if __name__ == "__main__":
+    mcp.run(transport="stdio")
