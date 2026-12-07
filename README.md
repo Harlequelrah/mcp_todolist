@@ -19,8 +19,12 @@ Un serveur MCP pour une application de todo list pour s'entrainer
 ```
 
 
-### run
+### run the server
+```cmd
+uv run python  mcp_server.py
+```
 
+### run the projet test
 ```cmd
 uv run main.py
 ```

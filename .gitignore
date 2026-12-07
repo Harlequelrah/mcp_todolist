@@ -15,3 +15,5 @@ wheels/
 
 *.db
 database.db
+docker-compose.yml
+Dockerfile
