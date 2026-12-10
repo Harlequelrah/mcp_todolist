@@ -29,11 +29,11 @@ async def create_database():
 
 
 async def db_read_todo(
-    db: AsyncSession,
+    session: AsyncSession,
     todo_id: int = Field(description="Identifiant of the todo"),
 ):
     stmt = select(Todo).where(Todo.id == todo_id)
-    result = await db.scalars(stmt)
+    result = await session.scalars(stmt)
     todo = result.one_or_none()
     if todo:
         return todo
